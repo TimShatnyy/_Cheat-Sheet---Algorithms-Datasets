@@ -1,0 +1,286 @@
+\documentclass[8pt, a4paper]{extarticle}
+
+\usepackage{enumerate, amsmath, amsthm, amssymb, cancel, mathtools}
+
+\usepackage[a4paper, left=0.7cm, right=0.7cm, top=0.7cm, bottom=0.7cm, landscape]{geometry}
+
+\usepackage{algorithm}
+\usepackage{booktabs} 
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{svg}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{matrix}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{forest}
+\usepackage[stretch=10,shrink=20]{microtype}
+\usepackage{anyfontsize}
+\usepackage{titlesec}
+\usepackage{multicol}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{mathrsfs}
+\usepackage{soul}
+\usepackage{amsmath}
+
+
+
+\titleformat{\section}
+  {\fontsize{9pt}{11pt}\selectfont\bfseries}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\fontsize{8pt}{10pt}\selectfont\bfseries}
+  {\thesubsection}{1em}{}
+
+\titlespacing*{\section}
+  {0pt}{1.5ex}{0.8ex}
+
+\titlespacing*{\subsection}
+  {0pt}{1.2ex}{0.6ex}
+
+
+\usepackage{tcolorbox}
+
+
+\author{Timofey Shatnyy}
+
+\linespread{1.3}
+
+\newtcbox{\tsLabelYellow}{
+    on line,
+    colback=yellow!100,
+    colframe=yellow!0,
+    arc=3pt,
+    boxrule=0pt,
+    left=0pt,right=0pt,top=-1pt,bottom=-1pt
+}
+
+\newtcbox{\tsLabelOrange}{
+    on line,
+    colback=orange!55,
+    colframe=orange!0,
+    arc=3pt,
+    boxrule=0pt,
+    left=0pt,right=0pt,top=-1pt,bottom=-1pt
+}
+
+\newtcbox{\tsLabelBlue}{
+    on line,
+    colback=blue!45,
+    colframe=blue!0,
+    arc=3pt,
+    boxrule=0pt,
+    left=0pt,right=0pt,top=-1pt,bottom=-1pt
+}
+
+\newtcbox{\tsLabelLightBlue}{
+    on line,
+    colback=blue!25,
+    colframe=blue!0,
+    arc=3pt,
+    boxrule=0pt,
+    left=0pt,right=0pt,top=-1pt,bottom=-1pt
+}
+
+\newtcbox{\tsLabelGreen}{
+    on line,
+    colback=green!55,
+    colframe=green!0,
+    arc=3pt,
+    boxrule=0pt,
+    left=0pt,right=0pt,top=-1pt,bottom=-1pt
+}
+
+\newtcbox{\tsLabelRed}{
+    on line,
+    colback=red!55,
+    colframe=red!0,
+    arc=3pt,
+    boxrule=0pt,
+    left=0pt,right=0pt,top=-1pt,bottom=-1pt
+}
+
+\newcommand{\tsV}[1]{
+    \mathbf{#1}
+}
+
+
+\newcommand{\tsVec}[1]{
+    \mathbf{#1}
+}
+
+\newcommand{\tsB}[1]{
+    \{#1\}
+}
+
+
+\newcommand{\tsS}[1]{
+    \mathbb{#1}
+}
+
+\newcommand{\tsIdea}[2]{
+    \tsLabelRed{\textbf{#1:}} \(\tsPoint\)  #2
+}
+
+\newcommand{\tsThe}[2]{
+    \tsLabelYellow{\textbf{T #1:}} \(\tsPoint\) #2
+}
+
+\newcommand{\tsDef}[2]{
+    \tsLabelOrange{\textbf{D #1:}} \(\tsPoint\) #2
+}
+
+\newcommand{\tsLem}[2]{
+    \tsLabelBlue{\textbf{L #1:}}  \(\tsPoint\)  #2
+}
+
+\newcommand{\tsCor}[2]{
+    \tsLabelGreen{\textbf{C #1:}}  \(\tsPoint\)  #2
+}
+
+\newcommand{\tsProp}[2]{
+    \tsLabelLightBlue{\textbf{P #1:}}  \(\tsPoint\)  #2
+}
+
+\newcommand{\tsPoint}[0]{
+    \\ \bullet
+}
+
+
+\begin{document}
+\begin{figure}[ht]
+    \centering
+
+    % ---------- common tikz styles ----------
+    \tikzset{
+        v/.style={circle,draw,thick,minimum size=9mm,inner sep=0pt,font=\small},
+        edge/.style={-Latex,thick},
+        outer/.style={edge,black},
+        redE/.style={edge,red!70},
+        greenE/.style={edge,green!60!black},
+        blueE/.style={edge,blue!60},
+    }
+
+    % ===================== (a) directed cycle (bidirectional on each adjacent pair) =====================
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.05]
+            % node coordinates (hexagon-ish)
+            \node[v] (n1) at ( 0.0,  1.8) {1};
+            \node[v] (n2) at ( 1.7,  0.9) {2};
+            \node[v] (n3) at ( 1.7, -0.9) {3};
+            \node[v] (n4) at ( 0.0, -1.8) {4};
+            \node[v] (n5) at (-1.7, -0.9) {5};
+            \node[v] (n6) at (-1.7,  0.9) {6};
+
+            % helper: draw a bidirectional pair with slight separation
+            \newcommand{\bidir}[2]{%
+                \draw[outer,bend left=10] (#1) to (#2);
+                \draw[outer,bend left=10] (#2) to (#1);
+            }
+
+            \bidir{n1}{n2}
+            \bidir{n2}{n3}
+            \bidir{n3}{n4}
+            \bidir{n4}{n5}
+            \bidir{n5}{n6}
+            \bidir{n6}{n1}
+        \end{tikzpicture}
+        \subcaption{}
+    \end{subfigure}
+    \hfill
+
+    % ===================== (b) directed complete-ish (outer bidirectional + colored chords) =====================
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.05]
+            \node[v] (n1) at ( 0.0,  1.8) {1};
+            \node[v] (n2) at ( 1.7,  0.9) {2};
+            \node[v] (n3) at ( 1.7, -0.9) {3};
+            \node[v] (n4) at ( 0.0, -1.8) {4};
+            \node[v] (n5) at (-1.7, -0.9) {5};
+            \node[v] (n6) at (-1.7,  0.9) {6};
+
+            \newcommand{\bidir}[2]{%
+                \draw[outer,bend left=10] (#1) to (#2);
+                \draw[outer,bend left=10] (#2) to (#1);
+            }
+
+            % outer cycle (same as a)
+            \bidir{n1}{n2}
+            \bidir{n2}{n3}
+            \bidir{n3}{n4}
+            \bidir{n4}{n5}
+            \bidir{n5}{n6}
+            \bidir{n6}{n1}
+
+            % colored directed chords (approximate visual like the screenshot)
+            % red: from 1 downward
+            \draw[redE,opacity=0.75] (n1) to (n3);
+            \draw[redE,opacity=0.75] (n1) to (n4);
+            \draw[redE,opacity=0.75] (n1) to (n5);
+
+            % green: from 2 toward left/bottom-left
+            \draw[greenE,opacity=0.75] (n2) to (n4);
+            \draw[greenE,opacity=0.75] (n2) to (n5);
+            \draw[greenE,opacity=0.75] (n2) to (n6);
+
+            % blue: from 5 toward right/bottom-right/top-right
+            \draw[blueE,opacity=0.70] (n5) to (n2);
+            \draw[blueE,opacity=0.70] (n5) to (n3);
+            \draw[blueE,opacity=0.70] (n6) to (n3);
+            \draw[blueE,opacity=0.70] (n6) to (n4);
+
+            % a few extra light chords to make it feel "complete"
+            \draw[greenE,opacity=0.45] (n6) to (n2);
+            \draw[blueE,opacity=0.45] (n3) to (n6);
+            \draw[redE,opacity=0.45] (n4) to (n2);
+        \end{tikzpicture}
+        \subcaption{}
+    \end{subfigure}
+    \hfill
+
+    % ===================== (c) directed MST (bidirectional along a tree/path) =====================
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.05]
+            \node[v] (n1) at ( 0.0,  1.8) {1};
+            \node[v] (n2) at ( 1.7,  0.9) {2};
+            \node[v] (n3) at ( 1.7, -0.9) {3};
+            \node[v] (n4) at ( 0.0, -1.8) {4};
+            \node[v] (n5) at (-1.7, -0.9) {5};
+            \node[v] (n6) at (-1.7,  0.9) {6};
+
+            \newcommand{\bidir}[2]{%
+                \draw[outer,bend left=10] (#1) to (#2);
+                \draw[outer,bend left=10] (#2) to (#1);
+            }
+
+            % MST-like path (as in screenshot)
+            \bidir{n1}{n2}
+            \bidir{n2}{n3}
+            \bidir{n3}{n4}
+            \bidir{n4}{n5}
+            \bidir{n5}{n6}
+        \end{tikzpicture}
+        \subcaption{}
+    \end{subfigure}
+
+    \caption{(a) Directed cycle graph, (b) directed complete graph, and (c) directed MST graph}
+\end{figure}
+
+% \setcounter{section}{4}
+\begin{multicols}{3}
+    % \section*{Algorithms}
+    % \input{algorithms}
+    % \newpage
+    \section*{Notes from correction}
+    \input{_notes}
+\end{multicols}
+\end{document}

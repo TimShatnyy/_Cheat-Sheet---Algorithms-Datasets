@@ -1,0 +1,115 @@
+\subsection*{Notes and ideas}
+\tsIdea{Asymptotic notation hierarchy}{
+    \(
+    \log n \ll \sqrt{n} \ll n \ll n^{3/2} \ll n^2 \ll n^3 \ll 2^n \ll 10^n \ll n! \ll n^n
+    \)
+    Stirling approximation for factorial (roughly like \(\left(\frac{n}{e}\right)\) but less than \(n^n\)):
+    \[
+        n! \approx \sqrt{2\pi n}\left(\frac{n}{e}\right)^n
+    \]
+
+}
+\tsIdea{Sums and Asymptotic notation}{
+    Common sums with upper bound $\log n$: \\
+    $\text{Inside sum: } 1 \Rightarrow \Theta(\log n)$ \\
+    $\text{Inside sum: } i \Rightarrow \Theta((\log n)^2)$ \\
+    $\text{Inside sum: } i^p \Rightarrow \Theta((\log n)^{p+1})$ \\
+    $\text{Inside sum: } a^i \Rightarrow \Theta(n^{\log a})$ \\
+    $\text{Inside sum: } \log i \Rightarrow \Theta(\log n \log\log n)$
+}
+\newline
+\tsIdea{DFS and shortest path tree}{
+    If we run DFS on a connected directed graph, then the DFS tree is not necessarily a
+    shortest path tree.
+}
+
+\begin{tikzpicture}[every node/.style={circle, draw, inner sep=0.5pt}]
+    \node (s) at (0,0) {$s$};
+    \node (v1) at (0, 0.5) {$v_1$};
+    \node (v2) at (-0.5,-0.5) {$v_2$};
+    \node (v3) at (0.5,-0.5) {$v_3$};
+
+    \draw (s) -- (v1);
+    \draw (s) -- (v2);
+    \draw (s) -- (v3);
+\end{tikzpicture}
+\\
+While DFS traversal can be: s → v1 → v2 → v3.
+\newline
+\tsIdea{Hamiltonian path and eulerian walk}
+{
+    Not every undirected graph that contains a Hamiltonian path also contains
+    an Eulerian walk.
+}
+\newline
+\tsIdea{Even degrees do not guarantee closed Eulerian walk}{
+    If all vertices have even degrees in an undirected graph, then the graph
+    does not necessarily contains a closed Eulerian walk. For example here we can't have Eulerian walk (as one continuous walk):
+    \begin{center}
+        \begin{tikzpicture}[scale=1, every node/.style={circle, draw, fill=white, inner sep=2pt}]
+
+            % ----- Component 1 -----
+            \node (A) at (0,1) {A};
+            \node (B) at (1.5,1) {B};
+            \node (C) at (0.75,0) {C};
+
+            \draw (A) -- (B) -- (C) -- (A);
+
+            % ----- Component 2 -----
+            \node (D) at (4,1) {D};
+            \node (E) at (5.5,1) {E};
+            \node (F) at (4.75,0) {F};
+
+            \draw (D) -- (E) -- (F) -- (D);
+
+        \end{tikzpicture}
+    \end{center}
+}
+\tsIdea{If there is source - not necessarily \(\exists\) sink}{
+    A directed graph that contains a source does not necessarily contain a sink. For example: $V = \{1, 2, 3, 4\}$ and $E =
+        \{(1, 2),(2, 3),(3, 4),(4, 2)\}$. Vertex 1 is a source but the graph does not have a sink.
+}
+\newline
+\tsIdea{Heapify}{
+    Remove max element. Preserve the tree shape by moving the last element (rightmost leaf) to the root, then restore the max-heap property by repeatedly swapping it downward with the larger child until order is re-established.
+    \\
+    \begin{center}
+        \includegraphics[width=\columnwidth]{images/heapify.png}
+        \captionof{figure}{Example for Operation ExtractMax}
+        \label{fig:heapify}
+    \end{center}
+}
+\tsIdea{Backwards, Forward, Cross edges}{
+    To see this, we can note that the edge (6, 3) is the only one creating a directed cycle,
+    so it is the only back edge. The edges (2, 6) and (3, 8) are “shortcutting” a path of
+    the tree, so they are forward edges. And the edge (4, 8) connects two different parts
+    of the tree and is thus a cross edge.
+    \begin{center}
+        \includegraphics[width=\columnwidth]{images/graphTypeEdges.png}
+    \end{center}
+    \begin{center}
+        \begin{tabularx}{\columnwidth}{|X|X|X|X|}
+            \hline
+            \textbf{Edge type}                           &
+            \textbf{Points to}                           &
+            \textbf{DFS tree relation}                   &
+            \textbf{Cycle indicator}                       \\
+            \hline
+            Forward                                      &
+            Descendant node                              &
+            Ancestor $\rightarrow$ child (non-tree edge) &
+            No                                             \\
+            \hline
+            Backward                                     &
+            Ancestor node                                &
+            Child $\rightarrow$ ancestor                 &
+            Yes                                            \\
+            \hline
+            Cross                                        &
+            Unrelated node                               &
+            Different DFS branches                       &
+            No                                             \\
+            \hline
+        \end{tabularx}
+    \end{center}
+}
